@@ -1,0 +1,17 @@
+export default {
+  play: 'Играть',
+  rotate: 'Поверни телефон',
+  pause: 'Пауза',
+  continue: 'Продолжить',
+  language: 'Язык',
+  sound: 'Звук',
+  update: 'Обновить',
+  garage: 'Гараж',
+  escaped: 'Побег удался!',
+  caught: 'Полиция поймала!',
+  secretFound: 'Секрет найден!',
+  missionStart: 'Доставь пиццу!',
+  missionDone: 'Пицца доставлена!',
+  missionFailed: 'Пицца остыла',
+  wrongCode: 'Неверный код',
+};

@@ -1,0 +1,8 @@
+.DS_Store
+.claude/
+skills-lock.json
+node_modules/
+_site/
+test-results/
+playwright-report/
+screenshots/

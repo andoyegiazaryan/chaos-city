@@ -1,0 +1,17 @@
+export default {
+  play: 'Խաղալ',
+  rotate: 'Պտտիր հեռախոսը',
+  pause: 'Դադար',
+  continue: 'Շարունակել',
+  language: 'Լեզու',
+  sound: 'Ձայն',
+  update: 'Թարմացնել',
+  garage: 'Ավտոտնակ',
+  escaped: 'Փախուստը հաջողվեց',
+  caught: 'Ոստիկանությունը բռնեց',
+  secretFound: 'Գաղտնիքը գտնված է',
+  missionStart: 'Տեղ հասցրու պիցցան',
+  missionDone: 'Պիցցան տեղ հասավ',
+  missionFailed: 'Պիցցան սառեց',
+  wrongCode: 'Սխալ կոդ',
+};

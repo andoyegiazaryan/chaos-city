@@ -1,0 +1,17 @@
+export default {
+  play: 'Play',
+  rotate: 'Rotate your phone',
+  pause: 'Pause',
+  continue: 'Continue',
+  language: 'Language',
+  sound: 'Sound',
+  update: 'Update',
+  garage: 'Garage',
+  escaped: 'You escaped!',
+  caught: 'The police got you!',
+  secretFound: 'Secret found!',
+  missionStart: 'Deliver the pizza!',
+  missionDone: 'Pizza delivered!',
+  missionFailed: 'The pizza got cold',
+  wrongCode: 'Wrong code',
+};
