@@ -151,3 +151,82 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .rotate-phone { animation: none; transform: rotate(-90deg); }
 }
+
+/* While the 3D part still loads after a tap on play */
+.start.waiting .play svg { animation: beat .6s ease-in-out infinite alternate; }
+@keyframes beat { to { transform: scale(.7); opacity: .5; } }
+
+/* Game */
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hud, .controls { position: absolute; inset: 0; touch-action: none; }
+.small {
+  position: absolute;
+  top: var(--safe-t);
+  right: var(--safe-r);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background: rgb(28 13 51 / .5);
+}
+.small svg { width: 26px; height: 26px; }
+/* The new version button is for the start screen and the pause menu, never on top of play. */
+.playing:has(.hud:not([hidden])) .update { display: none; }
+
+.pedal {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid rgb(255 255 255 / .75);
+  background: rgb(28 13 51 / .38);
+  pointer-events: none;
+}
+.pedal svg { width: 52%; height: 52%; }
+.gas { right: var(--safe-r); bottom: calc(var(--safe-b) + 14px); width: 112px; height: 112px; }
+.brake { right: calc(var(--safe-r) + 128px); bottom: var(--safe-b); width: 84px; height: 84px; }
+.pedal.down { transform: scale(.93); background: rgb(255 255 255 / .4); }
+.gas.down { background: rgb(184 255 60 / .75); color: var(--ink); }
+.brake.down { background: rgb(255 61 129 / .75); }
+
+.stick {
+  position: absolute;
+  left: calc(var(--safe-l) + 84px);
+  top: calc(100% - var(--safe-b) - 74px);
+  width: 156px;
+  height: 84px;
+  margin: -42px 0 0 -78px;
+  border-radius: 42px;
+  border: 3px solid rgb(255 255 255 / .5);
+  background: rgb(28 13 51 / .3);
+  opacity: 0;
+  pointer-events: none;
+}
+.stick.hint, .stick.down { opacity: 1; }
+.stick svg { position: absolute; inset: 0; margin: auto; width: 128px; height: 40px; opacity: .8; }
+.stick i { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px; border-radius: 50%; background: rgb(255 255 255 / .85); }
+
+/* Pause menu */
+.pause-menu { display: grid; place-items: center; background: rgb(28 13 51 / .62); }
+.panel { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+h2 { font-size: 34px; font-weight: 900; line-height: 1; }
+.panel .play { min-height: 84px; font-size: 30px; }
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.sound { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 20px 0 16px; border-radius: 28px; background: rgb(28 13 51 / .82); font-size: 17px; font-weight: 700; }
+.sound svg { width: 26px; height: 26px; }
+.sound[aria-pressed="false"] { opacity: .65; }
+.version { position: absolute; left: var(--safe-l); top: var(--safe-t); min-width: 88px; min-height: 44px; font-size: 13px; opacity: .6; text-align: left; }
+
+.debug {
+  position: absolute;
+  left: var(--safe-l);
+  top: var(--safe-t);
+  max-width: 62vw;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgb(0 0 0 / .72);
+  font: 11px/1.45 ui-monospace, Menlo, monospace;
+  white-space: pre-wrap;
+  pointer-events: none;
+}
